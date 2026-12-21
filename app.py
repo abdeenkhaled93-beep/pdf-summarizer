@@ -1,14 +1,10 @@
 import streamlit as st
-import subprocess, sys
+from pypdf import PdfReader
+from google import genai
 import os
 
-try:
-    from pypdf import PdfReader
-    from google import genai
-except ModuleNotFoundError:
-    subprocess.check_call([sys.executable, "-m", "pip", "install", "pypdf", "google-genai"])
-    from pypdf import PdfReader
-    from google import genai
+# إعداد الصفحة من اليمين للشمال
+st.set_page_config(page_title="ملخص المحاضرات الذكي", page_icon="📚", layout="centered")
 
 # إعداد الصفحة من اليمين للشمال
 st.set_page_config(page_title="ملخص المحاضرات الذكي", page_icon="📚", layout="centered")
